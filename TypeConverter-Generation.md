@@ -45,3 +45,7 @@ abstract class MyDatabase : RoomDatabase() {
     ...
 }
 ```
+
+### Resource
+
+- [Medium article](https://medium.com/@developerkp16/auto-generate-typeconverters-for-entity-classes-room-1b40a793c146)
