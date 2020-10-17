@@ -21,7 +21,7 @@ data class User(val name: String, val age: Int)
 data class User(val name: String, val age: Int)
 ```
 
-- Support for JSON Array through `List<T>`.
+- Support for `List<T>` types.
 
 ```kotlin
 // Serialize with Gson
