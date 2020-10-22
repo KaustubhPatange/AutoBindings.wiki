@@ -9,17 +9,16 @@ Eliminates the need for writing a custom `ColumnAdapter` for [SQLDelight](https:
 - Each column adapter is backed (enclosed) by an `interface`. So you can declare multiple adapters in the same `interface` which will generate a `Impl` class ready for use.
 
 ```kotlin
+@JsonClass(generateAdapter = true) // Required for Moshi
 data class User(val name: String, val age: Int)
 
-@AutoGenerateSQLDelightAdapters(using = ConverterType.KOTLIN_SERIALIZATION)
+// Serialize with Moshi. Make sure to add the dependency
+@AutoGenerateSQLDelightAdapters(using = ConverterType.MOSHI)
 interface SQLDelightAdapters {
-    @SQLDelightAdapter
     fun dataConverter(): ColumnAdapter<User, String>
-
-    @SQLDelightAdapter // Support for List<T>
+    // Support for List<T>
     fun dataListConverter(): ColumnAdapter<List<User>, String>
-
-    @SQLDelightAdapter // Support for Map<K, V>, Pair<K, V>, Dictionary<K, V>
+    // Support for Map<K, V>, Pair<K, V>, Dictionary<K, V>
     fun dataMapConverter(): ColumnAdapter<Map<String, User>, String>
 }
 ```
