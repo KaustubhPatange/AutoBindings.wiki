@@ -46,6 +46,10 @@ abstract class MyDatabase : RoomDatabase() {
 }
 ```
 
+### Built-in support for `Enums`
+
+If your entity contains an enum field the library will automatically generate the required `TypeConverter` for that element. You can override this behavior by annotating the enum field with `@IgnoreConverter` which will explicitly tells the processor not to generate those.
+
 ### Resource
 
 - [Medium article](https://medium.com/@developerkp16/auto-generate-typeconverters-for-entity-classes-room-1b40a793c146)
