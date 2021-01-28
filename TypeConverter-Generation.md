@@ -34,7 +34,7 @@ data class Hobby(val name: String, ...)
 
 ### Adding to `TypeConverters`
 
-- Make sure to include the package name when adding them to `TypeConverters`. By default, it has the same package name as of an `entity`. This is most likely a compiler problem but should be fixed in future `Kotlin` releases.
+- Make sure to specify the fully qualified names when adding them to `TypeConverters`. By default, it has the same package name as the annotated entity class.
 
 ```kotlin
 @TypeConverters(
