@@ -9,16 +9,16 @@ Eliminates the need for writing separate `TypeConverter` classes for custom type
 ```kotlin
 // Serialize with Gson
 @AutoGenerateConverter(using = ConverterType.GSON)
-data class User(val name: String, val age: Int)
+@Entity(...) data class User(val name: String, val age: Int)
 
 // Serialize with Moshi
 @AutoGenerateConverter(using = ConverterType.MOSHI)
-data class User(val name: String, val age: Int)
+@Entity(...) data class User(val name: String, val age: Int)
 
 // Serialize with Kotlinx serialization
 @Serializable
 @AutoGenerateConverter(using = ConverterType.KOTLIN_SERIALIZATION)
-data class User(val name: String, val age: Int)
+@Entity(...) data class User(val name: String, val age: Int)
 ```
 
 - Support for `List<T>` types.
@@ -29,7 +29,7 @@ data class User(val name: String, val age: Int)
 data class Hobby(val name: String, ...)
 
 @AutoGenerateConverter(using = ConverterType.GSON) // Creates a UserConverter class
-data class User(val name: String, val age: Int, val hobbies: List<Hobby>) 
+@Entity(...) data class User(val name: String, val age: Int, val hobbies: List<Hobby>) 
 ```
 
 ### Adding to `TypeConverters`
