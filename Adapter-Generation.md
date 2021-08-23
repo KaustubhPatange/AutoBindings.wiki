@@ -15,6 +15,18 @@ _Read these [tips](#notes) to understand more about this processing._
 - [x] Custom Linter to check incorrect implementation & auto fix it.
 - [ ] More?
 
+### Setup
+
+```groovy
+implementation 'io.github.kaustubhpatange:autobindings-recyclerview:<version>'
+
+// Kotlin
+apply plugin: 'kotlin-kapt' // at top of your module build.gradle file
+kapt 'io.github.kaustubhpatange:autobindings-compiler:<version>'
+// Java
+annotationProcessor 'io.github.kaustubhpatange:autobindings-compiler:<version>'
+```
+
 ### RecyclerView Adapter
 
 > _There might be some breaking changes in future alpha releases._
@@ -95,4 +107,4 @@ class TestAdapter {
 
 - If you pass `setInViewHolder = false` in `@OnClick` or `@OnLongClick`, then the clicks will be generated in `onBindViewHolder` instead. This is useful if your listeners are dynamic (i.e your view updates are frequent).
 - You can set click listener for specific `viewType`, default is first `OnBind()`.
-- A custom linter is provided within the library to handle specific compile-time errors. 
+- A custom linter is provided within the library to handle specific compile-time errors.

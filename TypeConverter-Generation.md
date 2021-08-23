@@ -2,6 +2,20 @@ Eliminates the need for writing separate `TypeConverter` classes for custom type
 
 > Supports serialization with [Gson](https://github.com/google/gson), [Moshi](https://github.com/square/moshi), [kotlinx-serialization](https://github.com/Kotlin/kotlinx.serialization).
 
+> Since this typeconverters generates methods to serialize data to & from JSON, they can be also used for general purposes eg: Jetpack datastore (typed preference), etc. Read more [here](https://github.com/KaustubhPatange/AutoBindings/wiki/Generic-use-of-TypeConverters).
+
+### Setup
+
+```groovy
+implementation 'io.github.kaustubhpatange:autobindings-sqldelight:<version>'
+
+// Kotlin
+apply plugin: 'kotlin-kapt' // at top of your module build.gradle file
+kapt 'io.github.kaustubhpatange:autobindings-compiler:<version>'
+// Java
+annotationProcessor 'io.github.kaustubhpatange:autobindings-compiler:<version>'
+```
+
 ### Examples
 
 - Standard data classes (POJO). The following annotation will create a `UserConverter` class which can then be added to `TypeConverters` in Database.
@@ -29,7 +43,7 @@ Eliminates the need for writing separate `TypeConverter` classes for custom type
 data class Hobby(val name: String, ...)
 
 @AutoGenerateConverter(using = ConverterType.GSON) // Creates a UserConverter class
-@Entity(...) data class User(val name: String, val age: Int, val hobbies: List<Hobby>) 
+@Entity(...) data class User(val name: String, val age: Int, val hobbies: List<Hobby>)
 ```
 
 ### Adding to `TypeConverters`

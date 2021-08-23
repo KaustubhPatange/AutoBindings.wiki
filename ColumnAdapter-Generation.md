@@ -4,6 +4,18 @@ Eliminates the need for writing a custom `ColumnAdapter` for [SQLDelight](https:
 
 > Supports serialization with [Gson](https://github.com/google/gson), [Moshi](https://github.com/square/moshi), [kotlinx-serialization](https://github.com/Kotlin/kotlinx.serialization).
 
+### Setup
+
+```groovy
+implementation 'io.github.kaustubhpatange:autobindings-sqldelight:<version>'
+
+// Kotlin
+apply plugin: 'kotlin-kapt' // at top of your module build.gradle file
+kapt 'io.github.kaustubhpatange:autobindings-compiler:<version>'
+// Java
+annotationProcessor 'io.github.kaustubhpatange:autobindings-compiler:<version>'
+```
+
 ### Example
 
 - Each column adapter is backed (enclosed) by an `interface`. So you can declare multiple adapters in the same `interface` which will generate a `Impl` class ready for use.
